@@ -1,0 +1,47 @@
+{
+  "name": "aws-cloud-cockpit",
+  "displayName": "AWS Cloud Cockpit",
+  "description": "AWS profile and region switcher in the status bar that also exports to terminals, SSO login and session countdown, config health checks for ~/.aws, and a Cost Explorer dashboard with daily spend by service, month-end forecast and anomaly detection.",
+  "version": "1.0.0",
+  "publisher": "imudaypamu",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": { "color": "#232f3e", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/Imudaypamu/aws-cloud-cockpit.git" },
+  "bugs": { "url": "https://github.com/Imudaypamu/aws-cloud-cockpit/issues" },
+  "homepage": "https://github.com/Imudaypamu/aws-cloud-cockpit#readme",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Visualization", "Other"],
+  "keywords": ["aws", "profile", "sso", "cost explorer", "billing", "finops", "region", "credentials", "data engineering", "cloud"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "awsCockpit.dashboard", "title": "Open Dashboard", "category": "AWS Cockpit", "icon": "$(dashboard)" },
+      { "command": "awsCockpit.switchProfile", "title": "Switch Profile", "category": "AWS Cockpit" },
+      { "command": "awsCockpit.switchRegion", "title": "Switch Region", "category": "AWS Cockpit" },
+      { "command": "awsCockpit.ssoLogin", "title": "SSO Login (active profile)", "category": "AWS Cockpit" },
+      { "command": "awsCockpit.whoami", "title": "Who Am I? (sts get-caller-identity)", "category": "AWS Cockpit" },
+      { "command": "awsCockpit.refreshCost", "title": "Refresh Cost Data", "category": "AWS Cockpit" },
+      { "command": "awsCockpit.openConfig", "title": "Open ~/.aws/config", "category": "AWS Cockpit" },
+      { "command": "awsCockpit.openConsole", "title": "Open AWS Console", "category": "AWS Cockpit" }
+    ],
+    "keybindings": [{ "command": "awsCockpit.switchProfile", "key": "ctrl+alt+p", "mac": "cmd+alt+p" }],
+    "configuration": {
+      "title": "AWS Cloud Cockpit",
+      "properties": {
+        "awsCockpit.profile": { "type": "string", "default": "", "description": "Initial profile (otherwise AWS_PROFILE or default). The status-bar picker overrides this." },
+        "awsCockpit.region": { "type": "string", "default": "", "description": "Initial region override." },
+        "awsCockpit.cliPath": { "type": "string", "default": "aws", "description": "Path to the AWS CLI v2 executable." },
+        "awsCockpit.exportToTerminals": { "type": "boolean", "default": true, "description": "Export AWS_PROFILE / AWS_REGION / AWS_DEFAULT_REGION to new integrated terminals." },
+        "awsCockpit.highlightProduction": { "type": "boolean", "default": true, "description": "Use a warning colour on the status bar when the profile name contains 'prod'." },
+        "awsCockpit.loadCost": { "type": "boolean", "default": true, "description": "Load Cost Explorer data in the dashboard (each uncached call costs $0.01)." },
+        "awsCockpit.costDays": { "type": "number", "default": 60, "minimum": 14, "maximum": 365, "description": "Days of daily cost history." },
+        "awsCockpit.costMetric": { "type": "string", "default": "UnblendedCost", "enum": ["UnblendedCost", "AmortizedCost", "BlendedCost", "NetUnblendedCost", "NetAmortizedCost"], "description": "Cost Explorer metric." },
+        "awsCockpit.costCacheHours": { "type": "number", "default": 6, "description": "Hours to cache cost data per profile." },
+        "awsCockpit.demoMode": { "type": "boolean", "default": false, "description": "Use bundled sample profiles and cost data (no AWS account needed)." }
+      }
+    }
+  },
+  "scripts": { "test": "node test/run.js", "package": "npx @vscode/vsce package" }
+}

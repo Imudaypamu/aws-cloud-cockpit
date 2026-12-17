@@ -1,0 +1,37 @@
+# Sample ~/.aws/config used by demo mode and the tests. No real accounts or secrets.
+[default]
+region = eu-west-1
+output = json
+
+[sso-session acme]
+sso_start_url = https://acme.awsapps.com/start
+sso_region = eu-west-1
+sso_registration_scopes = sso:account:access
+
+[profile data-dev]
+sso_session = acme
+sso_account_id = 111122223333
+sso_role_name = DataEngineer
+region = eu-west-1
+
+[profile data-prod]
+sso_session = acme
+sso_account_id = 444455556666
+sso_role_name = ReadOnly
+region = eu-west-1
+
+[profile analytics-us]
+role_arn = arn:aws:iam::777788889999:role/AnalyticsAdmin
+source_profile = data-dev
+region = us-east-1
+
+[profile legacy-etl]
+sso_start_url = https://legacy.awsapps.com/start
+sso_region = us-east-1
+sso_account_id = 123456789012
+sso_role_name = EtlOperator
+
+[profile broken-role]
+role_arn = arn:aws:iam::999:role/Typo
+source_profile = does-not-exist
+region = eu-westt-1
