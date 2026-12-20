@@ -1,5 +1,7 @@
 # ☁ AWS Cloud Cockpit
 
+© 2026 Imudaypamu · Source: [github.com/Imudaypamu/aws-cloud-cockpit](https://github.com/Imudaypamu/aws-cloud-cockpit)
+
 ![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.85-007ACC?logo=visualstudiocode) ![AWS CLI v2](https://img.shields.io/badge/AWS%20CLI-v2-FF9900?logo=amazonaws) ![License](https://img.shields.io/badge/license-MIT-green) ![Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 
 **Your AWS identity, region and spend, always visible in VS Code.** Switch profiles from the status bar and every new terminal follows. See when your SSO session expires, catch broken `~/.aws` configuration before it bites, and open a Cost Explorer dashboard with daily spend by service, a month-end forecast and automatic anomaly detection.
@@ -116,5 +118,5 @@ Workflow: `feature/*` → `develop` → `release` → `main` (tagged `vX.Y.Z`).
 
 ## License
 
-[MIT](LICENSE) © Imudaypamu
+[MIT](LICENSE) · © 2026 Imudaypamu · Source: [github.com/Imudaypamu/aws-cloud-cockpit](https://github.com/Imudaypamu/aws-cloud-cockpit)
 <!-- common:end -->
